@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment - MediFind</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="logo">🏥 Medi<span>Find</span></a>
+  <div class="nav-links">
+    <a href="/dashboard">← Back to Dashboard</a>
+  </div>
+</nav>
+
+<div class="payment-container">
+  <div class="payment-card">
+    <h2>💳 Secure Checkout</h2>
+    <p style="text-align:center;color:var(--text-light);font-size:0.8rem;margin-bottom:1.5rem">🔒 This is a demo payment — no real transaction</p>
+
+    <!-- Card Preview -->
+    <div class="card-preview">
+      <div class="card-chip"></div>
+      <div class="card-number" id="previewNumber">•••• •••• •••• ••••</div>
+      <div style="display:flex;justify-content:space-between">
+        <div class="card-name" id="previewName">CARD HOLDER</div>
+        <div class="card-name" id="previewExpiry">MM/YY</div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <h4>Order Summary</h4>
+      <div id="summaryItems"></div>
+      <div class="order-total">
+        <span>Total</span>
+        <span id="summaryTotal">₹0</span>
+      </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="check">✅</div>
+      <h3>Payment Successful!</h3>
+      <p>Your medicines have been ordered successfully.</p>
+      <div class="txn-id" id="txnId"></div>
+      <button class="btn-full" style="margin-top:1.5rem" onclick="window.location.href='/dashboard'">Back to Dashboard</button>
+    </div>
+
+    <!-- Payment Form -->
+    <div id="paymentForm">
+      <div id="payMsg" class="msg"></div>
+
+      <div class="form-group">
+        <label>Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" />
+      </div>
+      <div class="form-group">
+        <label>Card Holder Name</label>
+        <input type="text" id="cardName" placeholder="Your full name" oninput="document.getElementById('previewName').textContent=this.value.toUpperCase()||'CARD HOLDER'" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group">
+          <label>Expiry Date</label>
+          <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" />
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="password" id="cvv" placeholder="•••" maxlength="3" />
+        </div>
+      </div>
+
+      <button class="btn-full" id="payBtn" onclick="doPayment()">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/payment.js"></script>
+</body>
+</html>

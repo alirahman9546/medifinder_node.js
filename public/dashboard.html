@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - MediFind</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="logo">🏥 Medi<span>Find</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <span style="color:rgba(255,255,255,0.7);font-size:0.9rem" id="welcomeUser"></span>
+    <a href="#" onclick="logout()" class="btn-nav">Logout</a>
+  </div>
+</nav>
+
+<div class="container" style="margin-top:2rem">
+  <h2 class="section-title">Welcome to Dashboard 👋</h2>
+  <p class="section-sub">Manage your medicine cart and find stores</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin:2rem 0">
+    <div style="background:linear-gradient(135deg,#0066cc,#004fa3);color:white;border-radius:16px;padding:1.5rem">
+      <div style="font-size:2rem;margin-bottom:0.5rem">💊</div>
+      <h3 style="font-size:1.5rem;font-weight:800" id="cartCount">0</h3>
+      <p style="opacity:0.85">Items in Cart</p>
+    </div>
+    <div style="background:linear-gradient(135deg,#00b894,#00827f);color:white;border-radius:16px;padding:1.5rem">
+      <div style="font-size:2rem;margin-bottom:0.5rem">🏪</div>
+      <h3 style="font-size:1.5rem;font-weight:800">6+</h3>
+      <p style="opacity:0.85">Nearby Stores</p>
+    </div>
+    <div style="background:linear-gradient(135deg,#fd7272,#d63031);color:white;border-radius:16px;padding:1.5rem">
+      <div style="font-size:2rem;margin-bottom:0.5rem">📋</div>
+      <h3 style="font-size:1.5rem;font-weight:800">12+</h3>
+      <p style="opacity:0.85">Medicine Categories</p>
+    </div>
+  </div>
+
+  <!-- Cart Section -->
+  <h2 class="section-title" style="margin-top:2rem">🛒 My Cart</h2>
+  <div id="cartItems" style="margin-top:1rem">
+    <div class="empty"><div class="empty-icon">🛒</div><p>Your cart is empty. Add medicines from the home page.</p></div>
+  </div>
+
+  <div id="cartFooter" style="display:none;background:white;border-radius:12px;padding:1.5rem;box-shadow:var(--shadow);margin-top:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <div>
+        <p style="color:var(--text-light);font-size:0.9rem">Total Amount</p>
+        <h3 style="font-size:1.8rem;font-weight:800;color:var(--primary)" id="cartTotal">₹0</h3>
+      </div>
+      <button class="btn-primary" style="width:auto;padding:12px 30px" onclick="goToPayment()">Proceed to Payment →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 MediFind — Your Health, Our Priority</p>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+  // Check auth
+  const user = JSON.parse(localStorage.getItem('mf_user') || 'null');
+  if (!user) window.location.href = '/login';
+  else document.getElementById('welcomeUser').textContent = '👤 ' + user.name;
+
+  function logout() {
+    localStorage.removeItem('mf_token');
+    localStorage.removeItem('mf_user');
+    window.location.href = '/login';
+  }
+
+  function goToPayment() {
+    window.location.href = '/payment';
+  }
+
+  // Render cart
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem('mf_cart') || '[]');
+    const cartDiv = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    document.getElementById('cartCount').textContent = cart.length;
+
+    if (cart.length === 0) {
+      cartDiv.innerHTML = '<div class="empty"><div class="empty-icon">🛒</div><p>Your cart is empty. Add medicines from the home page.</p></div>';
+      footer.style.display = 'none';
+      return;
+    }
+
+    let total = 0;
+    cartDiv.innerHTML = '<div class="grid">' + cart.map((item, i) => {
+      total += item.price;
+      return `<div class="med-card">
+        <div class="med-icon">${item.image}</div>
+        <h3>${item.name}</h3>
+        <span class="cat-tag">${item.category}</span>
+        <p>${item.description || 'Medicine'}</p>
+        <div class="med-price">₹${item.price}</div>
+        <button class="btn-primary" style="background:#e53e3e" onclick="removeCart(${i})">Remove</button>
+      </div>`;
+    }).join('') + '</div>';
+
+    document.getElementById('cartTotal').textContent = '₹' + total;
+    footer.style.display = 'block';
+  }
+
+  function removeCart(index) {
+    const cart = JSON.parse(localStorage.getItem('mf_cart') || '[]');
+    cart.splice(index, 1);
+    localStorage.setItem('mf_cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  renderCart();
+</script>
+</body>
+</html>

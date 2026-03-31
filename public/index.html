@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediFind - Find Medicines & Medical Stores</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="logo">🏥 Medi<span>Find</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/login" class="btn-nav">Login</a>
+    <a href="/signup" class="btn-nav">Sign Up</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Find Medicines & Medical Stores Near You</h1>
+  <p>Search from thousands of medicines and locate the nearest pharmacy instantly</p>
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="heroSearch" placeholder="Search medicine name (e.g. Paracetamol)" />
+      <select id="heroType">
+        <option value="medicine">Medicine</option>
+        <option value="store">Store</option>
+      </select>
+      <button onclick="heroSearch()">🔍 Search</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><h3>500+</h3><p>Medicines</p></div>
+    <div class="stat"><h3>200+</h3><p>Stores</p></div>
+    <div class="stat"><h3>50+</h3><p>Cities</p></div>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Categories -->
+  <div style="margin: 2rem 0">
+    <h2 class="section-title">Browse by Category</h2>
+    <p class="section-sub">Filter medicines by their type</p>
+    <div class="categories" id="categories">
+      <div class="cat-pill active" onclick="filterCat('all', this)">All</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('medicines', this)">💊 Medicines</button>
+    <button class="tab" onclick="showTab('stores', this)">🏪 Nearby Stores</button>
+  </div>
+
+  <!-- Medicines -->
+  <div id="medicinesTab">
+    <div class="grid" id="medicineGrid">
+      <div class="loading"><div class="spinner"></div>Loading medicines...</div>
+    </div>
+  </div>
+
+  <!-- Stores -->
+  <div id="storesTab" style="display:none">
+    <div class="city-search-bar">
+      <input type="text" id="cityInput" placeholder="Enter your city (e.g. Ludhiana)" />
+      <button onclick="searchStores()">Find Stores</button>
+    </div>
+    <div class="grid" id="storeGrid">
+      <div class="empty"><div class="empty-icon">🗺️</div><p>Enter your city to find nearby stores</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 MediFind — Your Health, Our Priority | <a href="#">Privacy Policy</a></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
